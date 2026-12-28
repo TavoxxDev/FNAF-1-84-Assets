@@ -1,0 +1,6 @@
+=== Scene 1: Frame 17 (4 event groups) ===
+Comparators: 0 =, 1 !=, 2 <=, 3 <, 4 >=, 5 >
+000: IF [CND_TIMEREQUALS obj=String TIME:2000, INT:0] -> [ACT_NEXTLEVEL obj=String ]
+001: IF [CND_KBPRESSKEY obj=String KEY:27] -> [ACT_ENDGAME obj=String ]
+002: IF [CND_KBPRESSKEY obj=String KEY:13] -> [ACT_NEXTLEVEL obj=String ]
+003: IF [CND_MCLICK obj=String SHORT:0] -> [ACT_NEXTLEVEL obj=String ]
