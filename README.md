@@ -11,3 +11,7 @@ Catálogo das imagens presentes no arquivo de análise fornecido por Otávio.
 ## Contribuidores
 
 - **Toqi** (assistente de IA): organização do catálogo e classificação inicial das imagens.
+
+## Eventos do jogo
+
+Os eventos extraídos e a análise estão na [pasta de eventos](eventos/README.md). Algumas ações e expressões ainda não foram totalmente decodificadas.
