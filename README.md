@@ -1,17 +1,21 @@
-# FNAF 1.84 demo | imagens
+![Tela inicial de Five Nights at Freddy’s](fnaf_tela_inicial.png)
 
-Catálogo das imagens presentes no arquivo de análise fornecido por Otávio.
+# Fnaf Assets (Roblox Test)
 
-- **532 sprites** extraídos do banco do jogo e **13 PNGs** dos recursos Android.
-- As pastas e nomes por conteúdo foram sugeridos automaticamente pela aparência e precisam de revisão: não são nomes oficiais nem mapeamento garantido para cenas. Arquivos incertos ficam em `a-identificar`.
-- Cada sprite conserva seu índice e handle originais no nome. Os 13 recursos Android conservam seus nomes e pastas de origem.
-- Consulte `CATALOGO.csv` para caminho original, dimensões e classificação.
-- Material de terceiros, apenas para uso privado; direitos pertencem aos respectivos titulares.
+Imagens e eventos da demo 1.84 de FNAF, guardados aqui para usar como referência nos testes no Roblox.
 
-## Contribuidores
+## Arquivos
 
-- **Toqi** (assistente de IA): organização do catálogo e classificação inicial das imagens.
+- [Imagens](imagens/) — 532 sprites do jogo e 13 imagens dos recursos Android.
+- [Catálogo](CATALOGO.csv) — nomes, caminhos e dimensões das imagens.
+- [Eventos](eventos/) — arquivos por cena e análise dos eventos extraídos.
 
-## Eventos do jogo
+Os sprites mantêm seus índices e handles originais. A separação em pastas foi feita automaticamente, então algumas imagens podem estar na categoria errada. As que faltam identificar estão em `a-identificar`.
 
-Os eventos extraídos e a análise estão na [pasta de eventos](eventos/README.md). Algumas ações e expressões ainda não foram totalmente decodificadas.
+Os eventos foram analisados a partir dos arquivos extraídos. Algumas ações e expressões ainda não foram totalmente decodificadas, e a análise não foi testada no jogo.
+
+## Créditos
+
+- FNAF e seus assets pertencem aos respectivos criadores e titulares.
+- Imagem do menu: [MobyGames](https://www.mobygames.com/game/68564/five-nights-at-freddys/screenshots/windows/727301/), enviada por LepricahnsGold.
+- Toqi ajudou a organizar o catálogo e a classificação das imagens.
