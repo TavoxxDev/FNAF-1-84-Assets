@@ -1,0 +1,68 @@
+ANÁLISE DOS EVENTOS — FNAF DEMO 1.84
+
+BASE E COMO LER
+A análise usa os dados extraídos do aplicativo, não o projeto original editável. Foram encontrados 595 grupos de eventos em 18 cenas: cada grupo pode ter várias condições e ações. As referências usam o número da cena no relatório e o número do bloco iniciado em 000, exatamente como nos arquivos scene_XX.txt.
+
+Os operadores de comparação foram recuperados do arquivo binário original: =, !=, <, >, <= e >=. A exportação anterior não os mostrava e por isso podia fazer condições diferentes parecerem iguais. Nos arquivos revisados, EXPRESSION:= em uma condição comparativa indica igualdade; quando aparece em uma ação que define valor, é parte da representação do parâmetro, não um teste. O nome 00100002 e o símbolo ? dentro das fórmulas são tokens ainda não resolvidos: não se deve inventar a operação matemática correspondente. TIME aparece no formato bruto do motor. A análise é estática e não substitui execução no jogo.
+
+VISÃO GERAL DAS CENAS
+01 — Frame 17 (4 grupos): tela inicial, passa adiante pelo temporizador, Enter ou clique; Esc encerra.
+02 — title (77): menu, efeitos visuais, som, seleção de noites, informações de progresso no INI, opções da demo e controles relacionados a compras e modificadores. Um caminho aleatório leva à cena especial. Referências: 02/000–010; 011–043; 048–076.
+03 — what day (10): anuncia a noite, escolhendo animação conforme o número, e depois avança. Referências: 03/000–009.
+04 — Frame 1 (418): noite jogável. Engloba escritório, controles, câmeras, energia, relógio, movimento dos animatrônicos, ataques, áudio e transições.
+05 — died (4): tela de morte, áudio e remoção de efeito visual; transição após TIME:10000.
+06 — freddy (5): sequência com som, animação e mudança de cena em TIME:12000; há um parâmetro de criação ainda em hexadecimal.
+07 — next day (13): incrementa número da noite, espera um contador e decide o destino de acordo com noite e modo demo. Noite 2 em demo e noites acima de 2 em demo têm condições diferentes; determinadas noites especiais selecionam outros destinos. Blocos 07/005–012.
+08 — wait (2): dois temporizadores independentes, com mesmo destino.
+09 — gameover (5): sorteio atualizado periodicamente; TIME:10000 leva a caminhos diferentes conforme random seja igual ou diferente de 1. Blocos 09/001–004.
+10 — the end (3): sequência final com música, ações INI e retorno após TIME:15000.
+11 — ad (4): Esc, Enter, clique ou TIME:5000 levam ao mesmo destino.
+12 — the end 2 (3): segue a lógica básica de música, INI e saída temporizada da cena 10.
+13 — customize (17): configuração das quatro IAs e verificação da combinação secreta 1/9/8/7.
+14 — the end 3 (3): outra sequência de final com música e saída temporizada.
+15 — creepy start (3): interrompe o áudio, mostra um objeto em TIME:9500 e muda de cena em TIME:10000.
+16 — creepy end (2): toca som e encerra em TIME:1000.
+17 — end of demo (3): tela de fim da demo com áudio; permite encerrar e muda de cena em TIME:15000.
+18 — Frame 18 (19): interface associada a quatro identificadores de produto da loja Android e estados de interface. As operações específicas do plugin não estão todas decodificadas.
+
+NOITE JOGÁVEL: SISTEMAS PRINCIPAIS
+
+Energia: o contador power left começa em 1000 (04/171). Enquanto está acima de zero, 04/172 subtrai usage meter a cada TIME:500. Tablet, estados de portas e luzes alimentam variáveis usadas pelo medidor (04/138–139, 162–170). A fórmula exata do medidor ainda contém operadores não decodificados, então não dá para afirmar o custo numérico de cada elemento. Existem também reduções adicionais de 1 ponto em intervalos que dependem da noite: TIME:4000 na noite 2, 3000 na 3, 2500 na 4 e 2000 a partir da 5 (04/323–326). No apagão, os indicadores e sons mudam, a sequência passa por estados e pode seguir para GOLEVEL 2 (04/265–282). Alguns flags de modificadores alteram energia/radar (04/399, 414–416); as condições completas devem ser consultadas nos blocos.
+
+Relógio: minute counter aumenta a cada TIME:1000. Ao atingir 45 ou mais, é redefinido para 1 e avança time of day. Ao chegar a 6, há transição GOLEVEL 3 (04/249–251, 283). Bonnie ganha atividade adicional no horário 2; Bonnie, Chica e Foxy a ganham nos horários 3 e 4 (04/316–318). O tempo exato de uma noite depende da semântica e da execução do motor.
+
+Portas e luzes: os cliques usam condições para estado do escritório, energia, cooldown e outros objetos (04/093–107). As portas têm animações e estados próprios; as luzes têm flags separados e os eventos de clique alternam a iluminação (04/087–107). Colisões associadas a Bonnie e Chica desligam as respectivas luzes (04/252–253).
+
+Câmeras: cliques no mapa estabelecem um identificador de visualização e atualizam o último item selecionado (04/131–137, 150–153). Animações e indicadores dependem da câmera e de outros estados (04/140–161, 173–181, 336–346). Há uma condição ligada ao avanço de Foxy enquanto a visualização não é 99; o número 99 não deve ser rebatizado como uma câmera específica sem cruzar os assets (04/186).
+
+Atividade inicial por noite — ordem Bonnie / Chica / Foxy / Freddy (04/285–291):
+Noite 1: 0 / 0 / 0 / 0
+Noite 2: 3 / 1 / 1 / 0
+Noite 3: 0 / 5 / 2 / 1
+Noite 4: 2 / 4 / 6 / expressão que contém 1 e RANDOM(2), com operador ainda não resolvido
+Noite 5: 5 / 7 / 5 / 3
+Noite 6: 10 / 12 / 6 / 4
+Noite 7: lê valores individuais de AI do INI.
+Esses são valores definidos pelos eventos; a atividade de alguns personagens pode subir com o relógio.
+
+Bonnie e Chica: há tentativas de movimento em TIME:3520 e TIME:3510, respectivamente, com teste aleatório comparado ao nível de atividade. Outros blocos controlam movimento, colisões e posições (04/183–184, 194–208, 225–237). A expressão de sorteio ainda tem um operador não traduzido, portanto sua distribuição precisa não foi confirmada.
+
+Foxy: o progresso pode avançar quando viewing != 99, o progresso é menor que 3 e passam testes de tempo e atividade (04/186). Há fases adicionais e contadores que podem levar ao estado 5 (04/295–300). Nesse estado, o tablet pode ser abaixado (04/301–302). Com a porta esquerda no estado 0, é forçada a animação 52 e, quando termina, ocorre GOLEVEL 1 (04/303, 305). Com a porta no estado 2, outro evento reinicia o progresso e desconta energia, mas a fórmula do desconto ainda não foi totalmente traduzida (04/304).
+
+Freddy: uma tentativa periódica usa viewing=0 e comparação aleatória com a atividade (04/185). Variáveis internas, colisões e sons controlam a sequência (04/353–366). O ataque do bloco 04/368 exige condições adicionais, incluindo colisão, escritório, ausência de apagão, progresso de Foxy abaixo de 5 e teste aleatório. Ele força a animação 65; ao terminar, acontece GOLEVEL 1 (04/369).
+
+CUSTOM NIGHT E SEGREDO 1/9/8/7
+A cena 13 começa com night number=7. Os botões aumentam cada IA somente se ela estiver abaixo de 20 e diminuem somente se acima de 0 (13/003–011). Quando Freddy=1, Bonnie=9, Chica=8 e Foxy=7 ao mesmo tempo, a variável 1987 vira 1; sair da combinação a zera (13/012–016). Os cliques de início têm destinos diferentes conforme 1987 seja 0 ou 1 (13/001–002). Isto não é prova visual do conteúdo da cena de destino sem conferir a execução.
+
+LOJA ANDROID
+A cena 18 usa os identificadores freddy_plushie, bonnie_plushie, chica_plushie e unlimited_power. Os eventos relacionam esses identificadores a estados de interface, visibilidade e operações da extensão In-App Android (18/001–018). Os nomes numéricos de várias ações e condições da extensão não foram resolvidos; não é possível afirmar, só a partir deste dump, quais representam uma compra bem-sucedida, restauração ou gravação persistente.
+
+LIMITES E FIDELIDADE
+• 595 grupos foram contados e exportados, não 595 instruções simples. A contagem não garante que todos os parâmetros internos foram interpretados sem perda.
+• Há 70 registros de condição/ação com nomes numéricos não resolvidos, incluindo operações de INI e da loja. Algumas posições e um parâmetro de criação aparecem em hexadecimal.
+• Expressões aparecem como sequências de tokens; certos operadores e nomes de variáveis ainda precisam de tradução. Uma expressão longa foi truncada na exportação anterior. Não se deve tratá-las como código-fonte original pronto para executar.
+• Alguns cliques não exibem o nome do objeto alvo com clareza. Áudio e animações identificados por números não descrevem sozinhos o conteúdo visual ou sonoro.
+• As cenas e contagens foram verificadas na exportação revisada; a análise não foi testada em execução no aparelho. Para reproduzir fielmente no Roblox ainda são necessários o mapeamento de objetos/assets, a tradução dos operadores restantes e testes de comportamento.
+
+ARQUIVOS DO PACOTE
+Leia primeiro este relatório. ALL_EVENTS.txt reúne todos os 595 grupos; scene_01.txt a scene_18.txt separam a leitura por cena. events.json contém os dados estruturados revisados. A cópia do decodificador demonstra como os comparadores foram recuperados, mas os arquivos exportados já podem ser lidos sem executá-la.
