@@ -1,0 +1,6 @@
+=== Scene 5: died (4 event groups) ===
+Comparators: 0 =, 1 !=, 2 <=, 3 <, 4 >=, 5 >
+000: IF [CND_START obj=String ] -> [ACT_STOPSAMPLE obj=String ]; [ACT_PLAYCHANNEL obj=String SAMPLE:20 (s0020.wav), EXPRESSION:= LONG(1)]; [ACT_SETCHANNELVOL obj=String EXPRESSION:= LONG(1), EXPRESSION:= LONG(100)]
+001: IF [CND_KBPRESSKEY obj=String KEY:27] -> [ACT_ENDGAME obj=String ]
+002: IF [CND_EXTANIMENDOF obj=blip flash SHORT:0] -> [ACT_EXTDESTROY obj=blip flash ]
+003: IF [CND_TIMEREQUALS obj=String TIME:10000, INT:0] -> [ACT_GOLEVEL obj=String SHORT:7]

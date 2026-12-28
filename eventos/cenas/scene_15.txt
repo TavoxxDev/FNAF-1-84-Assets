@@ -1,0 +1,5 @@
+=== Scene 15: creepy start (3 event groups) ===
+Comparators: 0 =, 1 !=, 2 <=, 3 <, 4 >=, 5 >
+000: IF [CND_TIMEREQUALS obj=String TIME:10000, INT:0] -> [ACT_GOLEVEL obj=String SHORT:5]
+001: IF [CND_START obj=String ] -> [ACT_STOPSAMPLE obj=String ]
+002: IF [CND_TIMEREQUALS obj=String TIME:9500, INT:0] -> [ACT_EXTSHOW obj=Active ]

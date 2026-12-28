@@ -1,0 +1,4 @@
+=== Scene 16: creepy end (2 event groups) ===
+Comparators: 0 =, 1 !=, 2 <=, 3 <, 4 >=, 5 >
+000: IF [CND_TIMEREQUALS obj=String TIME:1000, INT:0] -> [ACT_ENDGAME obj=String ]
+001: IF [CND_START obj=String ] -> [ACT_STOPSAMPLE obj=String ]; [ACT_PLAYCHANNEL obj=String SAMPLE:46 (s0046.wav), EXPRESSION:= LONG(29)]

@@ -1,0 +1,7 @@
+=== Scene 6: freddy (5 event groups) ===
+Comparators: 0 =, 1 !=, 2 <=, 3 <, 4 >=, 5 >
+000: IF [CND_KBPRESSKEY obj=String KEY:27] -> [ACT_ENDGAME obj=String ]
+001: IF [CND_START obj=String ] -> [ACT_STOPSAMPLE obj=String ]; [ACT_PLAYCHANNEL obj=String SAMPLE:15 (s0015.wav), EXPRESSION:= LONG(1)]; [ACT_SETCHANNELVOL obj=String EXPRESSION:= LONG(1), EXPRESSION:= LONG(100)]
+002: IF [CND_EXTANIMENDOF obj=Active SHORT:0] -> [ACT_EXTDESTROY obj=Active ]; [ACT_STOPSAMPLE obj=String ]; [ACT_PLAYCHANNEL obj=String SAMPLE:20 (s0020.wav), EXPRESSION:= LONG(1)]; [ACT_CREATE obj=String CREATE:0200080000000000]
+003: IF [CND_EXTANIMENDOF obj=blip flash SHORT:0] -> [ACT_EXTDESTROY obj=blip flash ]
+004: IF [CND_TIMEREQUALS obj=String TIME:12000, INT:0] -> [ACT_GOLEVEL obj=String SHORT:7]

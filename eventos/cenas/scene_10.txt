@@ -1,0 +1,5 @@
+=== Scene 10: the end (3 event groups) ===
+Comparators: 0 =, 1 !=, 2 <=, 3 <, 4 >=, 5 >
+000: IF [CND_KBPRESSKEY obj=String KEY:27] -> [ACT_ENDGAME obj=String ]
+001: IF [CND_TIMEREQUALS obj=String TIME:15000, INT:0] -> [ACT_GOLEVEL obj=String SHORT:5]
+002: IF [CND_START obj=String ] -> [ACT_STOPSAMPLE obj=String ]; [ACT_SETCHANNELVOL obj=String EXPRESSION:= LONG(1), EXPRESSION:= LONG(100)]; [ACT_PLAYLOOPCHANNEL obj=String SAMPLE:30 (s0030.wav), EXPRESSION:= LONG(1), EXPRESSION:= LONG(0)]; [ACT_5636129 obj=Ini EXPRESSION:= STRING('freddy')]; [ACT_5242913 obj=Ini EXPRESSION:= STRING('freddy')]; [ACT_5701665 obj=Ini EXPRESSION:= STRING('beatgame'), EXPRESSION:= LONG(1)]

@@ -1,0 +1,7 @@
+=== Scene 9: gameover (5 event groups) ===
+Comparators: 0 =, 1 !=, 2 <=, 3 <, 4 >=, 5 >
+000: IF [CND_KBPRESSKEY obj=String KEY:27] -> [ACT_ENDGAME obj=String ]
+001: IF [CND_TIMEREQUALS obj=String TIME:10000, INT:0]; [CND_CCOUNTER obj=random EXPRESSION:!= LONG(1)] -> [ACT_GOLEVEL obj=String SHORT:5]
+002: IF [CND_TIMEREQUALS obj=String TIME:10000, INT:0]; [CND_CCOUNTER obj=random EXPRESSION:= LONG(1)] -> [ACT_GOLEVEL obj=String SHORT:14]
+003: IF [CND_START obj=String ] -> [ACT_STOPSAMPLE obj=String ]
+004: IF [CND_EVERY2 obj=String TIME:1000, INT:0] -> [ACT_CSETVALUE obj=random EXPRESSION:= RANDOM LONG(10000) PARENTH2 ? LONG(1)]

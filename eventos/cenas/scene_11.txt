@@ -1,0 +1,6 @@
+=== Scene 11: ad (4 event groups) ===
+Comparators: 0 =, 1 !=, 2 <=, 3 <, 4 >=, 5 >
+000: IF [CND_KBPRESSKEY obj=String KEY:27] -> [ACT_GOLEVEL obj=String SHORT:4]
+001: IF [CND_KBPRESSKEY obj=String KEY:13] -> [ACT_GOLEVEL obj=String SHORT:4]
+002: IF [CND_MCLICK obj=String SHORT:0] -> [ACT_GOLEVEL obj=String SHORT:4]
+003: IF [CND_TIMEREQUALS obj=String TIME:5000, INT:0] -> [ACT_GOLEVEL obj=String SHORT:4]
